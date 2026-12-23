@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 86" fill="none" stroke="#3057b4" stroke-linejoin="round" stroke-linecap="round">
+  <defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10V0H10" stroke="#95abe0" stroke-opacity=".22" stroke-width=".7"/></pattern>
+    <radialGradient id="fade"><stop offset=".48" stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="mask"><ellipse cx="110" cy="43" rx="120" ry="59" fill="url(#fade)" stroke="none"/></mask>
+  </defs>
+  <rect width="220" height="86" fill="url(#grid)" mask="url(#mask)" stroke="none"/>
+  <g stroke-width="1.35">
+    <rect x="54" y="14" width="112" height="58" rx="6" fill="#809cd2" fill-opacity=".15"/>
+    <rect x="67" y="22" width="86" height="42" rx="3" fill="white" fill-opacity=".68"/>
+    <rect x="40" y="7" width="140" height="72" rx="26" stroke="#4876cb" opacity="0.38"/>
+    <rect x="51" y="11" width="118" height="64" rx="22" stroke="#4876cb" opacity="0.515"/>
+    <rect x="62" y="15" width="96" height="56" rx="18" stroke="#4876cb" opacity="0.65"/>
+    <rect x="73" y="19" width="74" height="48" rx="14" stroke="#4876cb" opacity="0.785"/>
+    <rect x="84" y="23" width="52" height="40" rx="10" stroke="#4876cb" opacity="0.92"/>
+  </g>
+  <g fill="#ffcd8d" stroke="#c76a1f" stroke-width="1.2">
+    <rect x="47" y="25" width="27" height="5.3" rx="2.2"/><rect x="47" y="32.5" width="27" height="5.3" rx="2.2"/><rect x="47" y="40" width="27" height="5.3" rx="2.2"/><rect x="47" y="47.5" width="27" height="5.3" rx="2.2"/><rect x="47" y="55" width="27" height="5.3" rx="2.2"/>
+    <rect x="146" y="25" width="27" height="5.3" rx="2.2"/><rect x="146" y="32.5" width="27" height="5.3" rx="2.2"/><rect x="146" y="40" width="27" height="5.3" rx="2.2"/><rect x="146" y="47.5" width="27" height="5.3" rx="2.2"/><rect x="146" y="55" width="27" height="5.3" rx="2.2"/>
+  </g>
+  <path d="m108 13 4 2-4 2m4 52-4 2 4 2" stroke-width="1.55"/>
+</svg>

@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Yunhao Xiao (肖云昊), Tsinghua University. Research on high-frequency transformers, power magnetics and multiphysics design. Publications, patents and contact information.">
+  <title>Yunhao Xiao · Power Electronics | Tsinghua University</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <script>
+    try {
+      const root = document.documentElement;
+      root.lang = localStorage.getItem("yx-language") === "zh-CN" ? "zh-CN" : "en";
+      root.dataset.theme = localStorage.getItem("yx-theme") || "light";
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="display:none">
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2.5"/><path d="m3 6 9 7 9-7"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7A11.45 11.45 0 0 0 8.38 23c.57.1.78-.25.78-.55v-2.12c-3.19.7-3.86-1.35-3.86-1.35-.52-1.32-1.27-1.68-1.27-1.68-1.04-.71.08-.7.08-.7 1.15.09 1.76 1.19 1.76 1.19 1.02 1.75 2.68 1.25 3.33.96.1-.74.4-1.25.73-1.54-2.54-.29-5.22-1.27-5.22-5.66 0-1.25.45-2.27 1.18-3.07-.12-.3-.51-1.47.11-3.04 0 0 .96-.31 3.15 1.17a10.9 10.9 0 0 1 5.74 0c2.19-1.48 3.14-1.17 3.14-1.17.63 1.57.24 2.74.12 3.04.73.8 1.17 1.82 1.17 3.07 0 4.4-2.68 5.37-5.24 5.65.42.36.78 1.06.78 2.14v3.12c0 .3.21.66.79.55A11.45 11.45 0 0 0 12 .7Z"/></symbol>
+    <symbol id="orcid" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.6"/><path d="M7 10v7m4-10v10h2.2c6.5 0 6.5-10 0-10H11ZM7 7v.1"/></symbol>
+    <symbol id="magnifier" viewBox="0 0 24 24"><circle cx="10.3" cy="10.3" r="6.9"/><path d="m15.6 15.6 5.8 5.8"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M20.7 15A9 9 0 0 1 9 3.3 9.1 9.1 0 1 0 20.7 15Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M2 5h20M2 12h20M2 19h20"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></symbol>
+    <symbol id="quote" viewBox="0 0 24 24"><path d="M10 5H4v8h4l-3 6h2l3-6ZM21 5h-6v8h4l-3 6h2l3-6Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3M4 11l8-8 8 8"/></symbol>
+  </svg>
+  <a href="#home" class="skip" data-zh="跳转到正文">Skip to content</a>
+  <header>
+    <div class="bar">
+      <a class="brand" href="#home">
+        <svg viewBox="0 0 40 40" fill="none" stroke-linecap="round" aria-hidden="true">
+          <path stroke="currentColor" stroke-width="2.8" d="M3 11h6c7 0 7 6 0 6 7 0 7 6 0 6 7 0 7 6 0 6H3M37 11h-6c-7 0-7 6 0 6-7 0-7 6 0 6-7 0-7 6 0 6h6"/>
+          <path stroke="#ffca7e" stroke-width="2.1" d="M18 7v26m4-26v26"/>
+        </svg>Yunhao Xiao
+      </a>
+      <nav id="navigation" aria-label="Main navigation" data-label="主导航">
+        <a href="#home" aria-current="location" data-zh="主页">Home</a>
+        <a href="#research" data-zh="研究方向">Research</a>
+        <a href="#publications" data-zh="论文">Publications</a>
+        <a href="#patents" data-zh="专利">Patents</a>
+        <a href="#contact" data-zh="联系">Contact</a>
+      </nav>
+      <div class="tools">
+        <button id="language" type="button" aria-label="切换至中文" data-label="Switch to English" data-zh="EN">中文</button>
+        <button id="search" type="button" aria-label="Search" data-label="搜索" aria-haspopup="dialog"><svg class="icon"><use href="#magnifier"/></svg></button>
+        <button id="theme" type="button" aria-label="Dark mode" data-label="深色模式" aria-pressed="false"><svg class="icon"><use href="#moon"/></svg></button>
+        <button id="toggle" type="button" aria-label="Menu" data-label="导航菜单" aria-expanded="false" aria-controls="navigation"><svg class="icon"><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <aside class="identity">
+      <img class="portrait" src="assets/transformer.svg" width="212" height="212" alt="Transformer with copper and blue windings" data-alt="蓝铜双色绕组变压器插画">
+      <div class="person">
+        <h1 data-zh="肖云昊">Yunhao Xiao</h1>
+        <div class="other-name" data-zh="Yunhao Xiao">肖云昊</div>
+        <p class="role" data-zh="博士研究生">Ph.D. Student</p>
+        <p class="school"><span data-zh="电机工程与应用电子技术系">Department of Electrical Engineering</span><br>
+        <a href="https://www.tsinghua.edu.cn/en/" data-link="https://www.tsinghua.edu.cn/" data-zh="清华大学">Tsinghua University</a></p>
+      </div>
+      <div class="profile-links">
+        <a href="mailto:xiaoyh23@mails.tsinghua.edu.cn"><svg class="icon"><use href="#mail"/></svg><span data-zh="邮箱">Email</span></a>
+        <a href="https://orcid.org/0009-0007-2089-6165"><svg class="icon"><use href="#orcid"/></svg>ORCID</a>
+        <a href="https://github.com/yunhao-xiao"><svg class="icon"><use href="#github"/></svg>GitHub</a>
+      </div>
+    </aside>
+    <div class="content">
+      <section id="home" tabindex="-1">
+        <h2 data-zh="个人简介">Biography</h2>
+        <div class="bio en" lang="en">
+          <p>I am a Ph.D. student in the <a href="https://www.eea.tsinghua.edu.cn/en/">Department of Electrical Engineering</a> at Tsinghua University. I study <strong>high-frequency transformers</strong> for power electronic converters.</p>
+          <p>My research starts with the geometry of a transformer. Where we place each turn of a winding affects leakage inductance, parasitic capacitance, and the way heat builds up. I develop models that connect these physical details to the behavior of the circuit.</p>
+          <p>My current work focuses on <strong>multi-winding transformers</strong> for medium-voltage converters. I study how to arrange windings on a shared core so that several ports can transfer power efficiently while keeping the windings cool.</p>
+        </div>
+        <div class="bio zh" lang="zh-CN">
+          <p>我是肖云昊，现为<a href="https://www.eea.tsinghua.edu.cn/">清华大学电机工程与应用电子技术系</a>博士研究生，研究电力电子变换器中的<strong>高频变压器</strong>。</p>
+          <p>我的研究从变压器的几何结构出发。绕组的每一匝放在哪里，都会影响漏感、寄生电容和局部温升。我通过建模，将这些结构细节与变换器的电路特性联系起来。</p>
+          <p>目前，我关注中压多端口隔离变换中的<strong>多绕组高频变压器</strong>。多个端口共用一个磁芯时，怎样布置各个绕组，才能在不同工况下兼顾功率传输效率和散热？这是我在博士阶段希望解决的问题。</p>
+        </div>
+      </section>
+      <section id="research">
+        <h2 data-zh="研究方向">Research Interests</h2>
+        <div class="interests">
+          <article id="models">
+            <img src="assets/circuit.svg" width="220" height="86" alt="">
+            <h3 data-zh="变压器等效电路">Transformer modeling</h3>
+            <p data-zh="绕组排布对漏感、寄生电容及高频响应的影响。">Leakage inductance and parasitic capacitance in foil windings.</p>
+          </article>
+          <article id="loss">
+            <img src="assets/hysteresis.svg" width="220" height="86" alt="">
+            <h3 data-zh="磁芯与绕组损耗">Core &amp; winding losses</h3>
+            <p data-zh="融合物理机理与数据的磁芯损耗预测，以及交流绕组损耗建模。">Physics-informed core loss prediction and AC winding loss models.</p>
+          </article>
+          <article id="design">
+            <img src="assets/fields.svg" width="220" height="86" alt="">
+            <h3 data-zh="多物理场优化设计">Multiphysics design</h3>
+            <p data-zh="多绕组变压器的电磁设计、热分析与冷却结构优化。">Electromagnetic and thermal design of multi-winding transformers.</p>
+          </article>
+        </div>
+      </section>
+      <section id="publications">
+        <h2 data-zh="代表性论文">Selected Publications</h2>
+        <div class="filters" role="group" aria-label="Publication type" data-label="论文类别">
+          <button type="button" data-filter="all" aria-pressed="true" data-zh="全部">All</button>
+          <button type="button" data-filter="journal" aria-pressed="false" data-zh="期刊论文">Journal papers</button>
+          <button type="button" data-filter="conference" aria-pressed="false" data-zh="会议论文">Conference papers</button>
+        </div>
+        <div class="papers">
+          <article class="paper" data-kind="journal" id="j1">
+            <div class="year">2026</div>
+            <div class="entry">
+              <h3><a href="https://doi.org/10.1109/JESTPE.2026.3766060" target="_blank" rel="noopener">Parasitic Parameter Based Equivalent Circuit Modeling of Foil-Wound High-Frequency Transformers</a></h3>
+              <p class="byline"><strong>Yunhao Xiao</strong>, Chi Li, Tianyi Liu, Shusen Ni, Chao Wang, Zedong Zheng</p>
+              <p class="venue"><em>IEEE Journal of Emerging and Selected Topics in Power Electronics</em>, Early Access</p>
+              <div class="actions">
+                <a href="https://doi.org/10.1109/JESTPE.2026.3766060" target="_blank" rel="noopener">DOI<svg class="icon"><use href="#out"/></svg></a>
+                <button type="button" class="cite"><svg class="icon"><use href="#quote"/></svg>BibTeX</button>
+              </div>
+              <pre hidden>@article{Xiao2026Foil,
+  title = {{Parasitic Parameter Based Equivalent Circuit Modeling of Foil-Wound High-Frequency Transformers}},
+  author = {Yunhao Xiao and Chi Li and Tianyi Liu and Shusen Ni and Chao Wang and Zedong Zheng},
+  journal = {IEEE Journal of Emerging and Selected Topics in Power Electronics},
+  year = {2026},
+  note = {Early Access},
+  doi = {10.1109/JESTPE.2026.3766060}
+}</pre>
+            </div>
+          </article>
+          <article class="paper" data-kind="journal" id="j2">
+            <div class="year">2026</div>
+            <div class="entry">
+              <h3><a href="https://doi.org/10.1109/TPEL.2025.3599366" target="_blank" rel="noopener">A Magnetic Core Loss Model Based on Physics-Informed Neural Network With Cross-Attention</a></h3>
+              <p class="byline"><strong>Yunhao Xiao</strong>, Chi Li, Zedong Zheng</p>
+              <p class="venue"><em>IEEE Transactions on Power Electronics</em>, 41(1), 92–96</p>
+              <div class="actions">
+                <a href="https://doi.org/10.1109/TPEL.2025.3599366" target="_blank" rel="noopener">DOI<svg class="icon"><use href="#out"/></svg></a>
+                <button type="button" class="cite"><svg class="icon"><use href="#quote"/></svg>BibTeX</button>
+              </div>
+              <pre hidden>@article{Xiao2026Core,
+  title = {{A Magnetic Core Loss Model Based on Physics-Informed Neural Network With Cross-Attention}},
+  author = {Yunhao Xiao and Chi Li and Zedong Zheng},
+  journal = {IEEE Transactions on Power Electronics},
+  year = {2026},
+  volume = {41},
+  number = {1},
+  pages = {92--96},
+  doi = {10.1109/TPEL.2025.3599366}
+}</pre>
+            </div>
+          </article>
+          <article class="paper" data-kind="journal" id="j3">
+            <div class="year">2025</div>
+            <div class="entry">
+              <h3><a href="https://doi.org/10.1109/TTE.2024.3428861" target="_blank" rel="noopener">Design of High-Power-Density and High-Frequency Transformers for Auxiliary Power Supply System in Electric Multiple Units</a></h3>
+              <p class="byline"><strong>Yunhao Xiao</strong>, Chi Li, Xuan Guo, Yalong Liu, Zedong Zheng</p>
+              <p class="venue"><em>IEEE Transactions on Transportation Electrification</em>, 11(1), 2748–2758</p>
+              <div class="actions">
+                <a href="https://doi.org/10.1109/TTE.2024.3428861" target="_blank" rel="noopener">DOI<svg class="icon"><use href="#out"/></svg></a>
+                <button type="button" class="cite"><svg class="icon"><use href="#quote"/></svg>BibTeX</button>
+              </div>
+              <pre hidden>@article{Xiao2025Design,
+  title = {{Design of High-Power-Density and High-Frequency Transformers for Auxiliary Power Supply System in Electric Multiple Units}},
+  author = {Yunhao Xiao and Chi Li and Xuan Guo and Yalong Liu and Zedong Zheng},
+  journal = {IEEE Transactions on Transportation Electrification},
+  year = {2025},
+  volume = {11},
+  number = {1},
+  pages = {2748--2758},
+  doi = {10.1109/TTE.2024.3428861}
+}</pre>
+            </div>
+          </article>
+          <article class="paper" data-kind="journal" id="j4">
+            <div class="year">2024</div>
+            <div class="entry">
+              <h3><a href="https://doi.org/10.1109/TIA.2024.3364140" target="_blank" rel="noopener">Semi-Analytical and Data-Driven Models of Electric Field Strength Considering the Actual Structure of Medium Frequency Transformers</a></h3>
+              <p class="byline">Xuan Guo, Xu Cheng, <strong>Yunhao Xiao</strong>, Jianfu Chen, Chi Li, Xiaoyan Zhao, Zedong Zheng, Yong Chen, Yongdong Li, Fei Zhao</p>
+              <p class="venue"><em>IEEE Transactions on Industry Applications</em>, 60(3), 5038–5047</p>
+              <div class="actions">
+                <a href="https://doi.org/10.1109/TIA.2024.3364140" target="_blank" rel="noopener">DOI<svg class="icon"><use href="#out"/></svg></a>
+                <button type="button" class="cite"><svg class="icon"><use href="#quote"/></svg>BibTeX</button>
+              </div>
+              <pre hidden>@article{Guo2024Field,
+  title = {{Semi-Analytical and Data-Driven Models of Electric Field Strength Considering the Actual Structure of Medium Frequency Transformers}},
+  author = {Xuan Guo and Xu Cheng and Yunhao Xiao and Jianfu Chen and Chi Li and Xiaoyan Zhao and Zedong Zheng and Yong Chen and Yongdong Li and Fei Zhao},
+  journal = {IEEE Transactions on Industry Applications},
+  year = {2024},
+  volume = {60},
+  number = {3},
+  pages = {5038--5047},
+  doi = {10.1109/TIA.2024.3364140}
+}</pre>
+            </div>
+          </article>
+          <article class="paper" data-kind="conference" id="c1">
+            <div class="year">2023</div>
+            <div class="entry">
+              <h3><a href="https://doi.org/10.1109/ICEMS59686.2023.10345328" target="_blank" rel="noopener">An Optimization Design System of Medium Frequency Transformer with Non-Ideal Geometry Structure</a></h3>
+              <p class="byline"><strong>Yunhao Xiao</strong>, Chi Li, Zedong Zheng, Xuan Guo</p>
+              <p class="venue"><em>2023 26th International Conference on Electrical Machines and Systems (ICEMS)</em>, 2175–2180</p>
+              <div class="actions">
+                <a href="https://doi.org/10.1109/ICEMS59686.2023.10345328" target="_blank" rel="noopener">DOI<svg class="icon"><use href="#out"/></svg></a>
+                <button type="button" class="cite"><svg class="icon"><use href="#quote"/></svg>BibTeX</button>
+              </div>
+              <pre hidden>@inproceedings{Xiao2023Geometry,
+  title = {{An Optimization Design System of Medium Frequency Transformer with Non-Ideal Geometry Structure}},
+  author = {Yunhao Xiao and Chi Li and Zedong Zheng and Xuan Guo},
+  booktitle = {2023 26th International Conference on Electrical Machines and Systems (ICEMS)},
+  year = {2023},
+  pages = {2175--2180},
+  doi = {10.1109/ICEMS59686.2023.10345328}
+}</pre>
+            </div>
+          </article>
+          <article class="paper" data-kind="conference" id="c2">
+            <div class="year">2023</div>
+            <div class="entry">
+              <h3><a href="https://doi.org/10.1109/ECCE53617.2023.10362277" target="_blank" rel="noopener">A Leakage Inductance Adjustment Model of Hybrid Winding Arrangement Medium Frequency Transformer</a></h3>
+              <p class="byline"><strong>Yunhao Xiao</strong>, Xuan Guo, Chi Li, Zedong Zheng</p>
+              <p class="venue"><em>2023 IEEE Energy Conversion Congress and Exposition (ECCE)</em>, 5677–5683</p>
+              <div class="actions">
+                <a href="https://doi.org/10.1109/ECCE53617.2023.10362277" target="_blank" rel="noopener">DOI<svg class="icon"><use href="#out"/></svg></a>
+                <button type="button" class="cite"><svg class="icon"><use href="#quote"/></svg>BibTeX</button>
+              </div>
+              <pre hidden>@inproceedings{Xiao2023Leakage,
+  title = {{A Leakage Inductance Adjustment Model of Hybrid Winding Arrangement Medium Frequency Transformer}},
+  author = {Yunhao Xiao and Xuan Guo and Chi Li and Zedong Zheng},
+  booktitle = {2023 IEEE Energy Conversion Congress and Exposition (ECCE)},
+  year = {2023},
+  pages = {5677--5683},
+  doi = {10.1109/ECCE53617.2023.10362277}
+}</pre>
+            </div>
+          </article>
+          <article class="paper" data-kind="conference" id="c3">
+            <div class="year">2023</div>
+            <div class="entry">
+              <h3><a href="https://resource.cpss.org.cn/Home/PaperDetail?keyid=d600ba6a-4934-4075-bbb7-d0925a769af0_m" target="_blank" rel="noopener">一种非理想几何结构铜箔绕组变压器的交流绕组损耗模型</a></h3>
+              <p class="byline"><strong>肖云昊</strong>、郭轩、李驰、郑泽东</p>
+              <p class="venue"><em>中国电力电子与能量转换大会暨中国电源学会第二十六届学术年会 (CPEEC / CPSSC)</em>, 3727–3732</p>
+              <div class="actions">
+                <a href="https://resource.cpss.org.cn/Home/PaperDetail?keyid=d600ba6a-4934-4075-bbb7-d0925a769af0_m" target="_blank" rel="noopener">CPSS<svg class="icon"><use href="#out"/></svg></a>
+                <button type="button" class="cite"><svg class="icon"><use href="#quote"/></svg>BibTeX</button>
+              </div>
+              <pre hidden>@inproceedings{Xiao2023WindingLoss,
+  title = {{一种非理想几何结构铜箔绕组变压器的交流绕组损耗模型}},
+  author = {肖云昊 and 郭轩 and 李驰 and 郑泽东},
+  booktitle = {中国电力电子与能量转换大会暨中国电源学会第二十六届学术年会 (CPEEC / CPSSC)},
+  year = {2023},
+  pages = {3727--3732},
+  url = {https://resource.cpss.org.cn/Home/PaperDetail?keyid=d600ba6a-4934-4075-bbb7-d0925a769af0_m}
+}</pre>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section id="patents">
+        <h2 data-zh="代表性专利">Selected Patents</h2>
+        <article class="patent" id="cn117909636b">
+          <div class="year">2026</div>
+          <div><h3><a href="https://patents.google.com/patent/CN117909636B/zh" target="_blank" rel="noopener"><span data-zh="一种基于基向量的高频变压器铁损确定方法及设备">Determining core loss in high-frequency transformers using basis vectors</span> <svg class="icon"><use href="#out"/></svg></a></h3>
+          <p class="byline"><span data-zh="中国发明专利">Chinese patent</span> · CN117909636B</p></div>
+        </article>
+        <article class="patent" id="cn117275903b">
+          <div class="year">2025</div>
+          <div><h3><a href="https://patents.google.com/patent/CN117275903B/zh" target="_blank" rel="noopener"><span data-zh="一种混合式绕组变压器的设计参数调整方法和系统">Adjusting design parameters for hybrid-winding transformers</span> <svg class="icon"><use href="#out"/></svg></a></h3>
+          <p class="byline"><span data-zh="中国发明专利">Chinese patent</span> · CN117275903B</p></div>
+        </article>
+        <article class="patent" id="cn117517790b">
+          <div class="year">2024</div>
+          <div><h3><a href="https://patents.google.com/patent/CN117517790B/zh" target="_blank" rel="noopener"><span data-zh="一种混合式绕组变压器漏感值的解析计算方法和系统">Analytical calculation of leakage inductance in hybrid-winding transformers</span> <svg class="icon"><use href="#out"/></svg></a></h3>
+          <p class="byline"><span data-zh="中国发明专利">Chinese patent</span> · CN117517790B</p></div>
+        </article>
+      </section>
+      <section id="contact">
+        <h2 data-zh="联系方式">Contact</h2>
+        <p data-zh="欢迎来信交流高频磁性元件与电力电子相关研究。">I welcome questions and research collaborations in power magnetics and power electronics.</p>
+        <div class="address">
+          <a href="mailto:xiaoyh23@mails.tsinghua.edu.cn"><svg class="icon"><use href="#mail"/></svg>xiaoyh23@mails.tsinghua.edu.cn</a>
+          <button class="copy" type="button" aria-label="Copy email address" data-label="复制邮箱"><svg class="icon"><use href="#copy"/></svg></button>
+        </div>
+        <p class="location" data-zh="中国北京市海淀区清华大学电机工程与应用电子技术系">Department of Electrical Engineering, Tsinghua University, Beijing, China</p>
+      </section>
+    </div>
+  </main>
+  <footer><div>© 2026 <span data-zh="肖云昊">Yunhao Xiao</span></div>
+    <a href="#home"><span data-zh="返回顶部">Back to top</span><svg class="icon"><use href="#up"/></svg></a>
+  </footer>
+  <dialog id="finder" aria-label="Site search" data-label="站内搜索">
+    <form method="dialog">
+      <svg class="icon"><use href="#magnifier"/></svg>
+      <input id="query" type="search" placeholder="Search research, papers and patents" aria-label="Search" data-label="搜索" autocomplete="off" autofocus>
+      <button type="submit" aria-label="Close" data-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+    </form>
+    <div id="matches" aria-live="polite"></div>
+  </dialog>
+  <dialog id="citation" aria-labelledby="citation-heading">
+    <form method="dialog"><h3 id="citation-heading">BibTeX</h3>
+      <button aria-label="Close" data-label="关闭"><svg class="icon"><use href="#close"/></svg></button>
+    </form>
+    <pre tabindex="0"></pre>
+    <div class="bib-actions">
+      <a download="paper.bib" data-zh="下载 .bib">Download .bib</a>
+      <button type="button" class="copy"><svg class="icon"><use href="#copy"/></svg><span data-zh="复制引用">Copy citation</span></button>
+    </div>
+  </dialog>
+  <div class="toast" role="status"></div>
+</body>
+</html>

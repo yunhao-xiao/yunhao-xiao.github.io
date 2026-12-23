@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 86" fill="none" stroke="#3057b4" stroke-linejoin="round" stroke-linecap="round">
+  <defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M0 10V0H10" stroke="#95abe0" stroke-opacity=".22" stroke-width=".7"/></pattern>
+    <radialGradient id="fade"><stop offset=".48" stop-color="white"/><stop offset="1"/></radialGradient>
+    <mask id="mask"><ellipse cx="110" cy="43" rx="120" ry="59" fill="url(#fade)" stroke="none"/></mask>
+  </defs>
+  <rect width="220" height="86" fill="url(#grid)" mask="url(#mask)" stroke="none"/>
+  <path stroke="#7e95bf" d="M34 43h154l-4-2m4 2-4 2M110 77V8l-2 4m2-4 2 4"/>
+  <path d="M49 68C126 66 74 19 171 18C85 21 150 67 49 68Z" fill="#789ee9" fill-opacity=".14" stroke-width="2.5"/>
+  <path stroke="#d2782a" stroke-width="2" d="M49 68C134 64 86 22 171 18"/>
+  <g stroke="none" font-family="Georgia,serif" font-style="italic" font-size="11" fill="#526998"><text x="192" y="47">H</text><text x="98" y="13">B</text></g>
+</svg>

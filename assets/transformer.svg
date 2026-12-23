@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <title>Two coils on a laminated magnetic core</title>
+  <defs>
+    <radialGradient id="paper" cx=".34" cy=".19" r=".89">
+      <stop stop-color="#f4f8ff"/><stop offset="1" stop-color="#d5e3ff"/>
+    </radialGradient>
+    <linearGradient id="steel" x2=".74" y2="1">
+      <stop stop-color="#51678d"/><stop offset="1" stop-color="#15294b"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="1" x2=".80" y2=".05">
+      <stop stop-color="#617aa8"/><stop offset=".55" stop-color="#a8bde1"/><stop offset="1" stop-color="#748dba"/>
+    </linearGradient>
+    <linearGradient id="copper">
+      <stop stop-color="#9c401c"/><stop offset=".08" stop-color="#d97232"/>
+      <stop offset=".28" stop-color="#ffb65f"/><stop offset=".37" stop-color="#ffdd97"/>
+      <stop offset=".49" stop-color="#ffad53"/><stop offset=".73" stop-color="#d46429"/>
+      <stop offset=".94" stop-color="#903117"/><stop offset="1" stop-color="#c76429"/>
+    </linearGradient>
+    <linearGradient id="indigo">
+      <stop stop-color="#162f76"/><stop offset=".13" stop-color="#2458c2"/>
+      <stop offset=".36" stop-color="#82caff"/><stop offset=".45" stop-color="#619cec"/>
+      <stop offset=".7" stop-color="#2e61c3"/><stop offset=".94" stop-color="#163672"/>
+      <stop offset="1" stop-color="#2854b9"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity=".6"/><stop offset=".5" stop-color="white" stop-opacity="0"/>
+      <stop offset="1" stop-color="#040c2b" stop-opacity=".38"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .35 -.9 .52 0 0)">
+      <path d="M24 0H0V24" stroke="#fff" opacity=".88" stroke-width="1.5"/>
+    </pattern>
+    <filter id="blur" x="-.5" y="-.8" width="2" height="2.6"><feGaussianBlur stdDeviation="7"/></filter>
+    <g id="yoke" stroke-linejoin="round">
+      <path d="M49 78 103 47 271 106 217 137Z" fill="url(#cap)"/>
+      <path d="M49 78 217 137V164L49 105Z" fill="url(#steel)"/>
+      <path d="M217 137 271 106V133L217 164Z" fill="#122847"/>
+      <path d="m49 78 168 59 54-31" stroke="#d6e3ff" stroke-width="1.8"/>
+      <path d="M217 138v25" stroke="#617eaf" stroke-width="1.5"/>
+      <path d="M49 83 217 142 271 111M49 88 217 147 271 116M49 93 217 152 271 121M49 98 217 157 271 126M49 103 217 162 271 131" stroke="#020725" opacity=".48"/>
+      <path d="m58 73 168 59M67 68l168 59M76 63l168 59M85 58l168 59M94 53l168 59" stroke="#435d8e" opacity=".5"/>
+      <path d="M87 64 133 80M186 99l46 16" stroke="#ddeaff" opacity=".66" stroke-width="1.4"/>
+    </g>
+    <g id="turn">
+      <path d="M-50 0a50 21 0 0 0 100 0v12a50 21 0 0 1-100 0Z"/>
+      <path d="M-50 0a50 21 0 0 0 100 0v12a50 21 0 0 1-100 0Z" fill="url(#edge)" opacity=".68"/>
+      <path d="M-50 12a50 21 0 0 0 100 0" stroke="#0a1231" stroke-opacity=".78" stroke-width="2.3"/>
+      <path d="M-50 2a50 21 0 0 0 100 0" stroke="white" stroke-opacity=".56" stroke-width="1.4"/>
+    </g>
+    <g id="roll">
+      <ellipse rx="51.5" ry="22" cy="88" fill="#142444"/>
+      <ellipse rx="50" ry="21" fill="inherit"/>
+      <ellipse rx="34" ry="14" fill="#122447"/>
+      <path d="m-26-21 52 15v6a29 11 0 0 1-52 0Z" fill="url(#steel)"/>
+      <use href="#turn" y="72"/><use href="#turn" y="60"/><use href="#turn" y="48"/>
+      <use href="#turn" y="36"/><use href="#turn" y="24"/><use href="#turn" y="12"/><use href="#turn"/>
+    </g>
+  </defs>
+  <circle cx="160" cy="160" r="160" fill="url(#paper)"/>
+  <circle cx="160" cy="160" r="159" fill="url(#grid)"/>
+  <g stroke="#759ade" stroke-width="1" stroke-dasharray="4 5">
+    <path d="M105 28v235M215 66v224M23 69l265 93M36 195l219 77"/>
+  </g>
+  <ellipse cx="161" cy="239" rx="112" ry="31" fill="#324e94" opacity=".31" transform="rotate(17 161 239)" filter="url(#blur)"/>
+  <use href="#yoke" y="129"/>
+  <use href="#roll" x="105" y="118" fill="url(#copper)"/>
+  <use href="#roll" x="215" y="157" fill="url(#indigo)"/>
+  <use href="#yoke"/>
+</svg>
