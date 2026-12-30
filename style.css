@@ -13,8 +13,8 @@
   --nav-b: #3d57b6;
   --gold: #ffcf88;
   --copper: #994914;
-  --serif: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
-  --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --header: 70px;
   --width: 1140px;
   --layout: min(calc(100% - 88px), var(--width));
@@ -38,7 +38,7 @@
   --copper: #ffbf82;
 }
 * { box-sizing: border-box }
-[hidden],html:lang(en) .zh,html:lang(zh) .en { display: none !important }
+[hidden] { display: none !important }
 body, h1, h2, h3, p, pre { margin: 0 }
 body {
   color: var(--fg);
@@ -75,8 +75,6 @@ nav a[aria-current]::after { content: ""; height: 3px; position: absolute; inset
 .tools { margin-left: auto; gap: 5px }
 .tools button { width: 38px; height: 38px; border-radius: 7px; font-size: 1.1rem }
 .tools button:hover { background: #ffffff20 }
-.tools #language { font-size: .91rem; font-weight: 600; margin-right: 10px; position: relative }
-#language::after { content: ""; position: absolute; height: 17px; border-right: 1px solid #ffffff55; right: -8px }
 #toggle { display: none }
 main { width: var(--layout); margin: 0 auto; display: grid; grid-template-columns: 28% minmax(0, 1fr); gap: 5.6%; padding: 55px 0 72px; align-items: start }
 .identity { text-align: center; position: sticky; top: calc(var(--header) + 54px) }
@@ -87,7 +85,6 @@ main { width: var(--layout); margin: 0 auto; display: grid; grid-template-column
 h1,h2,h3,strong { color: var(--heading) }
 h1,h2 { letter-spacing: -.035em; font-weight: 600; line-height: 1.24 }
 h1 { font-size: 2.15rem }
-.other-name { font-size: 1.22rem; letter-spacing: .2em; text-indent: .2em; color: var(--muted); margin-top: 2px }
 .role { font-size: 1.14rem; font-weight: 600; margin-top: 14px }
 .school { margin: 6px 0 0; color: var(--muted); font-size: 1rem; line-height: 1.65 }
 .school a { font-weight: 500; font-size: 1.07rem }
@@ -146,8 +143,6 @@ h3 { font-size: 1.135rem; line-height: 1.38; letter-spacing: -.013em; font-weigh
 #tsinghua-friends time { color: var(--muted); font: 600 .94rem var(--sans); margin: 0 }
 .award-meta a { display: inline-flex; align-items: center; gap: 3px; font-weight: 600 }
 .award-meta .icon { width: 1em; height: 1em }
-html:lang(zh) .education-list ul,html:lang(zh) .award-grid p { font-family: var(--sans); font-size: 1rem; line-height: 1.65 }
-html:lang(zh) .award-grid h3 { line-height: 1.5; text-wrap: balance }
 h3 a { color: var(--heading) }
 h3 a:hover { color: var(--blue) }
 .filters { border-bottom: 1px solid var(--line); gap: 26px; margin-top: -4px }
@@ -188,19 +183,13 @@ dialog form button { width: 30px; height: 32px; flex-shrink: 0 }
 .bib-actions button { background: var(--blue); color: var(--bg); border-radius: 6px; padding: 8px 14px }
 .toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%); color: var(--bg); background: var(--heading); padding: 8px 15px; border-radius: 7px; font-size: .94rem; z-index: 9 }
 .toast:empty { display: none }
-:lang(zh) .bio.zh, html:lang(zh) #contact > p:first-of-type { font: 1.1rem/1.95 var(--sans); text-align: justify }
-html:lang(zh) h2 { letter-spacing: .03em; font-size: 1.92rem }
-html:lang(zh) h1 { letter-spacing: .13em; text-indent: .13em }
-html:lang(zh) .other-name { letter-spacing: 0; text-indent: 0; font-family: var(--serif) }
-html:lang(zh) .interests p { line-height: 1.75 }
-html:lang(zh) nav { gap: clamp(21px, 3vw, 46px) }
 @media(min-width: 901px) and (max-height: 640px) { .identity { position: static } }
 @media(max-width: 1100px) {
   :root { --layout: calc(100% - 58px) }
   .bar { gap: 20px; width: calc(100% - 48px) }
   .brand { font-size: 1.32rem; gap: 8px }
   .brand svg { width: 32px; height: 32px }
-  nav, html:lang(zh) nav { gap: 16px; font-size: .94rem }
+  nav { gap: 16px; font-size: .94rem }
   .award-grid { gap: 12px }
   .award-grid article { padding: 14px }
   .interests { gap: 14px }
@@ -225,12 +214,10 @@ html:lang(zh) nav { gap: clamp(21px, 3vw, 46px) }
   .identity { position: static; display: grid; grid-template-columns: auto 1fr; gap: 0 32px; text-align: left; align-items: center; justify-self: center; width: fit-content; margin: 0 auto 38px }
   .portrait { grid-row: 1/3; max-width: 100%; width: 168px; margin: 0 }
   h1 { font-size: 1.89rem; display: inline-block }
-  .other-name { display: inline-block; margin-left: 9px; letter-spacing: .05em; font-size: 1.06rem }
   .role { margin-top: 4px; font-size: 1rem }
   .school, .school a { font-size: .96rem; line-height: 1.5 }
   .school { margin: 0 }
   .profile-links { margin-top: 8px; gap: 16px; justify-content: flex-start }
-  html:lang(zh) h1 { text-indent: 0 }
   section + section { margin-top: 36px }
   .bio { font-size: 1.15rem }
 }
@@ -241,34 +228,30 @@ html:lang(zh) nav { gap: clamp(21px, 3vw, 46px) }
   .brand svg { width: 26px; height: 26px }
   .tools { gap: 1px }
   .tools button { width: 34px; height: 40px; font-size: 1rem }
-  .tools #language { margin-right: 5px; font-size: .82rem }
-  #language::after { right: -3px }
   main { padding-top: 30px }
   .identity { grid-template-columns: minmax(96px, 32%) minmax(0,1fr); gap: 18px 16px; width: 100%; margin-bottom: 32px }
   .portrait { width: 118px; padding: 3px; grid-row: auto; border-width: 1.5px; justify-self: center }
   h1 { font-size: clamp(1.32rem, 5.6vw, 1.75rem) }
-  .other-name { font-size: .94rem; margin-left: 3px; letter-spacing: .04em; text-indent: 0 }
   .role { margin-top: 5px; font-size: .93rem }
   .school,.school a { font-size: .84rem; line-height: 1.45 }
   .school { margin-top: 2px }
   .profile-links { grid-column: 1/-1; gap: 26px; margin: 0; justify-content: center }
   .profile-links a { font-size: .91rem }
-  h2,html:lang(zh) h2 { font-size: 1.58rem; gap: 10px; margin-bottom: 14px }
+  h2 { font-size: 1.58rem; gap: 10px; margin-bottom: 14px }
   h2::before { width: 4px }
   .degree { flex-direction: column; align-items: flex-start }
   .degree h3 { font-size: 1.07rem }
   .degree > span { font-size: .9rem }
   .education-list > li { padding-left: 18px }
   .education-list p { font-size: .92rem }
-  .education-list ul,html:lang(zh) .education-list ul { font-size: .98rem; line-height: 1.55 }
+  .education-list ul { font-size: .98rem; line-height: 1.55 }
   .education-list ul li + li { margin-top: 5px }
   .award-grid { grid-template-columns: 1fr }
   .award-grid h3 { font-size: 1.04rem }
-  .award-grid p,html:lang(zh) .award-grid p { font-size: .97rem }
+  .award-grid p { font-size: .97rem }
   .award-meta { padding-top: 12px }
   .award-meta .year { margin: 0 }
   .bio, #contact > p:first-of-type { font-size: 1.075rem; line-height: 1.62 }
-  html:lang(zh) .bio.zh,html:lang(zh) #contact > p:first-of-type { font-size: 1rem; line-height: 1.84 }
   .interests { display: block; margin-top: 18px }
   .interests article { display: grid; grid-template-columns: 32% 1fr; gap: 3px 13px; align-items: center }
   .interests article + article { margin-top: 18px }
@@ -288,7 +271,6 @@ html:lang(zh) nav { gap: clamp(21px, 3vw, 46px) }
 }
 @media(max-width: 368px) {
   .brand svg { display: none }
-  .other-name { display: block; margin: 0 }
   .profile-links { gap: 14px }
   .filters { gap: 12px }
   .filters button { font-size: .83rem }

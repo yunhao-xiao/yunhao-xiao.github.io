@@ -3,32 +3,6 @@
 const $ = selector => document.querySelector(selector);
 const all = selector => Array.from(document.querySelectorAll(selector));
 const root = document.documentElement;
-const zh = () => root.lang === 'zh-CN';
-const localized = (en, cn) => zh() ? cn : en;
-const remember = (key, value) => {
-  try { localStorage.setItem('yx-' + key, value); } catch {}
-};
-
-function renderLanguage() {
-  for (const [key, property] of [['zh', 'textContent'], ['link', 'href'], ['label', 'ariaLabel'], ['alt', 'alt']]) {
-    for (const node of all('[data-' + key + ']')) {
-      const source = 'original' + key;
-      node.dataset[source] ??= node[property];
-      node[property] = localized(node.dataset[source], node.dataset[key]);
-    }
-  }
-  document.title = localized('Yunhao Xiao · Power Electronics | Tsinghua University', '肖云昊 · 电力电子 | 清华大学');
-  $('#query').placeholder = localized('Search papers, awards and more', '搜索研究方向、论文、专利与荣誉');
-}
-$('#language').onclick = () => {
-  const active = document.getElementById(location.hash.slice(1));
-  const inView = active && active.getBoundingClientRect().top >= 0 && active.getBoundingClientRect().top < innerHeight;
-  root.lang = localized('zh-CN', 'en');
-  remember('language', root.lang);
-  renderLanguage();
-  if (inView && active.id !== 'home') active.scrollIntoView({behavior: 'instant'});
-  updateNav();
-};
 
 function renderTheme() {
   const dark = root.dataset.theme === 'dark';
@@ -37,7 +11,7 @@ function renderTheme() {
 }
 $('#theme').onclick = () => {
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  remember('theme', root.dataset.theme);
+  try { localStorage.setItem('yx-theme', root.dataset.theme); } catch {}
   renderTheme();
 };
 
@@ -108,12 +82,12 @@ async function copyText(value, button) {
     field.remove();
     button.focus();
   }
-  const msg = copied ? localized('Copied', '已复制') : localized('Select the text to copy it manually', '请选中文字手动复制');
+  const msg = copied ? 'Copied' : 'Select the text to copy it manually';
   if (bib.open) {
     const label = button.querySelector('span');
     label.textContent = msg;
     clearTimeout(button.reset);
-    button.reset = setTimeout(() => { label.textContent = localized('Copy citation', '复制引用'); }, 1800);
+    button.reset = setTimeout(() => { label.textContent = 'Copy citation'; }, 1800);
   } else {
     $('.toast').textContent = msg;
     clearTimeout(toastTimer);
@@ -126,7 +100,7 @@ for (const button of all('.cite')) {
     $('#citation pre').textContent = text;
     $('#citation a').href = 'data:application/x-bibtex;charset=utf-8,' + encodeURIComponent(text + '\n');
     $('#citation a').download = text.split('{')[1].split(',')[0] + '.bib';
-    $('#citation .copy span').textContent = localized('Copy citation', '复制引用');
+    $('#citation .copy span').textContent = 'Copy citation';
     bib.showModal();
   };
 }
@@ -139,7 +113,7 @@ const results = $('#matches');
 const targets = all('section, article');
 const searchIndex = new Map(targets.map(item => {
   const area = item.matches('section') && !item.matches('#home, #education, #contact') ? item.querySelector('h2') : item;
-  const terms = [area.textContent, area.dataset.zh, item.dataset.keywords, ...Array.from(area.querySelectorAll('[data-zh]'), n => n.dataset.zh)];
+  const terms = [area.textContent, item.dataset.keywords];
   return [item, terms.join(' ').toLowerCase().replace(/\s+/g, ' ')];
 }));
 function findMatches() {
@@ -170,7 +144,7 @@ function findMatches() {
   }
   if (!results.children.length) {
     const empty = document.createElement('p');
-    empty.textContent = localized('No results found.', '没有找到匹配结果。');
+    empty.textContent = 'No results found.';
     results.append(empty);
   }
   results.scrollTop = 0;
@@ -210,6 +184,5 @@ document.addEventListener('keydown', event => {
 for (const dialog of [bib, finder]) dialog.addEventListener('click', event => {
   if (event.target === dialog) dialog.close();
 });
-renderLanguage();
 renderTheme();
 revealHash();
