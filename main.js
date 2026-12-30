@@ -18,12 +18,16 @@ function renderLanguage() {
     }
   }
   document.title = localized('Yunhao Xiao · Power Electronics | Tsinghua University', '肖云昊 · 电力电子 | 清华大学');
-  $('#query').placeholder = localized('Search research, papers and patents', '搜索研究方向、论文与专利');
+  $('#query').placeholder = localized('Search papers, awards and more', '搜索研究方向、论文、专利与荣誉');
 }
 $('#language').onclick = () => {
+  const active = document.getElementById(location.hash.slice(1));
+  const inView = active && active.getBoundingClientRect().top >= 0 && active.getBoundingClientRect().top < innerHeight;
   root.lang = localized('zh-CN', 'en');
   remember('language', root.lang);
   renderLanguage();
+  if (inView && active.id !== 'home') active.scrollIntoView({behavior: 'instant'});
+  updateNav();
 };
 
 function renderTheme() {
@@ -53,7 +57,9 @@ function updateNav() {
   const cutoff = $('header').offsetHeight + 50;
   let current = sections.filter(s => s.getBoundingClientRect().top <= cutoff).pop() || sections[0];
   if (window.innerHeight + window.scrollY >= root.scrollHeight - 2) {
-    current = location.hash === '#patents' ? $('#patents') : $('#contact');
+    const target = document.getElementById(location.hash.slice(1));
+    current = target && target.getBoundingClientRect().top >= $('header').offsetHeight - 1
+      ? target.closest('main section') || $('#contact') : $('#contact');
   }
   for (const link of links) {
     if (link.hash === '#' + current.id) link.setAttribute('aria-current', 'location');
@@ -132,8 +138,8 @@ const input = $('#query');
 const results = $('#matches');
 const targets = all('section, article');
 const searchIndex = new Map(targets.map(item => {
-  const area = item.matches('section') && !item.matches('#home, #contact') ? item.querySelector('h2') : item;
-  const terms = [area.textContent, area.dataset.zh, ...Array.from(area.querySelectorAll('[data-zh]'), n => n.dataset.zh)];
+  const area = item.matches('section') && !item.matches('#home, #education, #contact') ? item.querySelector('h2') : item;
+  const terms = [area.textContent, area.dataset.zh, item.dataset.keywords, ...Array.from(area.querySelectorAll('[data-zh]'), n => n.dataset.zh)];
   return [item, terms.join(' ').toLowerCase().replace(/\s+/g, ' ')];
 }));
 function findMatches() {

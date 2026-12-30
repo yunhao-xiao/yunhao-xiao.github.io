@@ -12,6 +12,7 @@
   --nav-a: #273e96;
   --nav-b: #3d57b6;
   --gold: #ffcf88;
+  --copper: #994914;
   --serif: Georgia, "Times New Roman", "Songti SC", SimSun, serif;
   --sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
   --header: 70px;
@@ -34,6 +35,7 @@
   --wash: #15203a;
   --nav-a: #192853;
   --nav-b: #263b76;
+  --copper: #ffbf82;
 }
 * { box-sizing: border-box }
 [hidden],html:lang(en) .zh,html:lang(zh) .en { display: none !important }
@@ -107,6 +109,45 @@ h3 { font-size: 1.135rem; line-height: 1.38; letter-spacing: -.013em; font-weigh
 .interests h3 { font-size: 1.095rem }
 .interests p, .byline, .venue, .location { color: var(--muted); line-height: 1.55; font-size: .97rem; margin-top: 5px }
 .interests p { text-wrap: pretty }
+.education-list, .education-list ul { padding: 0; margin: 0 }
+.education-list { list-style: none; margin-left: 6px }
+.education-list > li { padding: 0 0 24px 23px; position: relative }
+.education-list > li:last-child { padding-bottom: 0 }
+.education-list > li::before {
+  content: ""; position: absolute; left: -5px; top: 8px; width: 8px; height: 8px;
+  background: var(--bg); border: 2px solid var(--accent); border-radius: 50%;
+}
+.education-list > li:not(:last-child)::after {
+  content: ""; position: absolute; top: 20px; bottom: -8px; left: 0; width: 2px; background: var(--line);
+}
+.degree { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; justify-content: space-between }
+.degree h3 { font-size: 1.21rem }
+.degree > span { color: var(--muted); font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums }
+.education-list p { margin: 3px 0 8px; color: var(--muted) }
+.education-list ul { list-style-type: disc; padding-left: 1.2em; font: 1.07rem/1.65 var(--serif) }
+.education-list li::marker { color: var(--accent); font-size: .8em }
+.education-list li a { color: var(--fg) }
+.education-list li a:hover, .education-list p a { color: var(--blue) }
+.award-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px }
+.award-grid article {
+  display: flex; flex-direction: column; padding: 16px 18px 14px;
+  border: 1px solid color-mix(in srgb, var(--line), var(--accent) 20%);
+  border-left: 4px solid var(--accent); border-radius: 6px;
+  background: linear-gradient(165deg, var(--bg), var(--wash));
+  break-inside: avoid;
+}
+.award-grid article:target { outline: 2px solid var(--accent); outline-offset: 2px }
+.award-grid h3 { font-size: 1.09rem; text-wrap: pretty }
+.award-grid p { margin-top: 6px; font: 1.02rem/1.45 var(--serif); color: var(--muted); text-wrap: pretty }
+.award-meta { display: flex; align-items: baseline; gap: 6px 12px; justify-content: space-between; color: var(--muted); margin-top: auto; padding-top: 16px; font-size: .91rem; line-height: 1.4 }
+.award-meta strong { color: var(--copper); font-weight: 650 }
+.award-meta .year { color: var(--muted); font-weight: 600; font-size: .94rem; white-space: nowrap }
+#tsinghua-friends p { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 9px }
+#tsinghua-friends time { color: var(--muted); font: 600 .94rem var(--sans); margin: 0 }
+.award-meta a { display: inline-flex; align-items: center; gap: 3px; font-weight: 600 }
+.award-meta .icon { width: 1em; height: 1em }
+html:lang(zh) .education-list ul,html:lang(zh) .award-grid p { font-family: var(--sans); font-size: 1rem; line-height: 1.65 }
+html:lang(zh) .award-grid h3 { line-height: 1.5; text-wrap: balance }
 h3 a { color: var(--heading) }
 h3 a:hover { color: var(--blue) }
 .filters { border-bottom: 1px solid var(--line); gap: 26px; margin-top: -4px }
@@ -156,7 +197,12 @@ html:lang(zh) nav { gap: clamp(21px, 3vw, 46px) }
 @media(min-width: 901px) and (max-height: 640px) { .identity { position: static } }
 @media(max-width: 1100px) {
   :root { --layout: calc(100% - 58px) }
-  .bar { gap: 34px; width: calc(100% - 48px) }
+  .bar { gap: 20px; width: calc(100% - 48px) }
+  .brand { font-size: 1.32rem; gap: 8px }
+  .brand svg { width: 32px; height: 32px }
+  nav, html:lang(zh) nav { gap: 16px; font-size: .94rem }
+  .award-grid { gap: 12px }
+  .award-grid article { padding: 14px }
   .interests { gap: 14px }
   .interests h3 { font-size: 1.02rem }
   .interests p { font-size: .93rem }
@@ -172,7 +218,7 @@ html:lang(zh) nav { gap: clamp(21px, 3vw, 46px) }
   .bar { gap: 10px; width: var(--layout) }
   #toggle { display: inline-flex }
   nav { display: none; position: absolute; top: 100%; left: 0; width: 100%; height: auto; box-shadow: 0 6px 16px #10193524; background: linear-gradient(108deg,var(--nav-a),var(--nav-b)); padding: 5px 0 17px }
-  nav.open { display: block }
+  nav.open { display: block; max-height: calc(100dvh - var(--header)); overflow-y: auto }
   nav a { width: var(--layout); padding: 8px 0; margin: auto }
   nav a[aria-current]::after { display: none }
   main { display: block; padding: 35px 0 52px }
@@ -209,6 +255,18 @@ html:lang(zh) nav { gap: clamp(21px, 3vw, 46px) }
   .profile-links a { font-size: .91rem }
   h2,html:lang(zh) h2 { font-size: 1.58rem; gap: 10px; margin-bottom: 14px }
   h2::before { width: 4px }
+  .degree { flex-direction: column; align-items: flex-start }
+  .degree h3 { font-size: 1.07rem }
+  .degree > span { font-size: .9rem }
+  .education-list > li { padding-left: 18px }
+  .education-list p { font-size: .92rem }
+  .education-list ul,html:lang(zh) .education-list ul { font-size: .98rem; line-height: 1.55 }
+  .education-list ul li + li { margin-top: 5px }
+  .award-grid { grid-template-columns: 1fr }
+  .award-grid h3 { font-size: 1.04rem }
+  .award-grid p,html:lang(zh) .award-grid p { font-size: .97rem }
+  .award-meta { padding-top: 12px }
+  .award-meta .year { margin: 0 }
   .bio, #contact > p:first-of-type { font-size: 1.075rem; line-height: 1.62 }
   html:lang(zh) .bio.zh,html:lang(zh) #contact > p:first-of-type { font-size: 1rem; line-height: 1.84 }
   .interests { display: block; margin-top: 18px }
